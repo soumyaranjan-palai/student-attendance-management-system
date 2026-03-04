@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Attendance System</title>
+</head>
+<body>
+    <h1>Students List</h1>
+    <a href="{% url 'add_student' %}">Add Student</a>
+<br><br>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Action</th>
+            <th>Attendance %</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.roll_number }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.department }}</td>
+            <td>{{ student.attendance_percentage|floatformat:2 }}</td>
+            <td>
+                <a href="{% url 'mark_attendance' student.id %}">Mark Present</a>
+                <a href="{% url 'attendance_list' %}">View Attendance</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
